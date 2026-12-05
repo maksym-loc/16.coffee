@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16.coffee — кав'ярня на Кропивницького, 16, Київ</title>
+<meta name="description" content="16.coffee — кав'ярня в Києві, Кропивницького, 16. Щодня 9:00–19:00. Меню та ціни, адреса, телефони.">
+<meta name="theme-color" content="#6C2919">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="top__logo" href="#start" aria-label="16.coffee — на початок">16<span class="dot">.</span>coffee</a>
+  <nav class="top__nav" aria-label="Розділи">
+    <a href="#menu">Меню</a>
+    <a href="#hours">Графік</a>
+    <a href="#address">Адреса</a>
+    <a href="#contacts">Контакти</a>
+  </nav>
+  <a class="top__call" href="tel:+380664001104">Подзвонити</a>
+</header>
+
+<main>
+
+  <!-- Перший екран: стіна, панель «16» як на кавомашині, фото бару -->
+  <section class="hero" id="start">
+    <div class="hero__text">
+      <h1 class="plate" aria-label="16.coffee">
+        <span class="plate__num">16</span>
+      </h1>
+      <p class="hero__name">16<span class="dot">.</span>coffee</p>
+      <ul class="hero__facts">
+        <li>Кропивницького, 16, Київ</li>
+        <li>Пн–Нд · 9:00–19:00</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#menu">Меню</a>
+        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=16.coffee%2C%20%D0%9A%D1%80%D0%BE%D0%BF%D0%B8%D0%B2%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2016%2C%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Як дійти</a>
+      </div>
+    </div>
+    <figure class="frame hero__photo">
+      <img src="img/hero-bar-16.jpg" width="661" height="857" alt="Кавомашина з номером 16 на барі на тлі теракотової стіни">
+    </figure>
+  </section>
+
+  <!-- Меню: дві дошки, дослівно як на стіні -->
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <h2 class="section-title menu__title" id="menu-title"><span class="dot">.</span>Меню</h2>
+
+    <div class="menu__wall">
+      <div class="board menu__board">
+        <h3 class="board__head">Black</h3>
+        <dl class="board__list">
+          <div><dt>Espresso</dt><dd>75</dd></div>
+          <div><dt>Doppio</dt><dd>90</dd></div>
+          <div><dt>Filter coffee</dt><dd>85</dd></div>
+          <div><dt>Hand brew</dt><dd>130</dd></div>
+        </dl>
+        <h3 class="board__head">White</h3>
+        <dl class="board__list">
+          <div><dt>Cappuccino</dt><dd>80</dd></div>
+          <div><dt>Flat white</dt><dd>95</dd></div>
+          <div><dt>Latte</dt><dd>90</dd></div>
+          <div><dt>Double cappuccino</dt><dd>100</dd></div>
+          <div class="board__gap"><dt>Alt. milk</dt><dd>10/40</dd></div>
+        </dl>
+      </div>
+
+      <figure class="frame menu__photo menu__photo--a">
+        <img src="img/latte.jpg" width="684" height="865" loading="lazy" alt="Латте з малюнком на молочній піні">
+      </figure>
+      <figure class="frame menu__photo menu__photo--b">
+        <img src="img/matcha.jpg" width="650" height="867" loading="lazy" alt="Матча в керамічній чаші">
+      </figure>
+
+      <div class="board menu__board">
+        <dl class="board__list">
+          <div><dt>Cocoa</dt><dd>100</dd></div>
+          <div><dt>Tea <small>менший / більший об’єм</small></dt><dd>85/150</dd></div>
+          <div><dt>Cascara tea</dt><dd>75</dd></div>
+          <div><dt>Matcha</dt><dd>135</dd></div>
+          <div><dt>Matcha latte</dt><dd>110</dd></div>
+          <div><dt>Masala</dt><dd>120</dd></div>
+        </dl>
+        <h3 class="board__head">Cold drinks</h3>
+        <dl class="board__list">
+          <div><dt>Espresso tonic</dt><dd>160</dd></div>
+          <div><dt>Matcha tonic</dt><dd>210</dd></div>
+          <div><dt>Ice latte</dt><dd>95</dd></div>
+          <div><dt>Cold cascara</dt><dd>80</dd></div>
+        </dl>
+      </div>
+
+      <figure class="frame menu__photo menu__photo--c">
+        <img src="img/tea.jpg" width="690" height="862" loading="lazy" alt="Чай у скляному чайнику та чашка на дерев'яній таці">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Смуга фото -->
+  <section class="strip" aria-label="Фото">
+    <figure class="frame strip__item"><img src="img/hand-brew.jpg" width="637" height="872" loading="lazy" alt="Фільтр-кава в чашці та скляний графин на таці"></figure>
+    <figure class="frame strip__item"><img src="img/machine-16.jpg" width="636" height="853" loading="lazy" alt="Чашки на кавомашині з номером 16"></figure>
+    <figure class="frame strip__item"><img src="img/filter-flowers.jpg" width="644" height="829" loading="lazy" alt="Кава на таці серед гілок із квітами"></figure>
+    <figure class="frame strip__item"><img src="img/shelf.jpg" width="653" height="803" loading="lazy" alt="Полиця з мисками та пачками кави"></figure>
+  </section>
+
+  <!-- Візит: графік, адреса, контакти -->
+  <section class="visit" aria-label="Як нас знайти">
+    <div class="board visit__hours" id="hours">
+      <h2 class="board__head">Графік</h2>
+      <dl class="board__list">
+        <div><dt>Пн–Нд</dt><dd>9:00–19:00</dd></div>
+      </dl>
+    </div>
+
+    <div class="visit__address" id="address">
+      <figure class="frame visit__photo">
+        <img src="img/facade.jpg" width="650" height="866" loading="lazy" alt="Фасад кав'ярні: велике аркове вікно та столики біля входу">
+      </figure>
+      <div class="board visit__addr-board">
+        <h2 class="board__head">Адреса</h2>
+        <p class="board__line">Кропивницького, 16</p>
+        <p class="board__line">Київ, 02000</p>
+        <a class="board__link" href="https://www.google.com/maps/search/?api=1&amp;query=16.coffee%2C%20%D0%9A%D1%80%D0%BE%D0%BF%D0%B8%D0%B2%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2016%2C%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Відкрити на карті →</a>
+      </div>
+    </div>
+
+    <div class="board visit__contacts" id="contacts">
+      <h2 class="board__head">Контакти</h2>
+      <ul class="board__links">
+        <li><a href="tel:+380664001104">+380 66 400 11 04</a></li>
+        <li><a href="tel:+380938150295">+380 93 815 02 95</a></li>
+        <li><a href="https://www.instagram.com/16.coffee/" target="_blank" rel="noopener">Instagram @16.coffee</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__logo">16<span class="dot">.</span>coffee</p>
+  <p>Кропивницького, 16, Київ · Пн–Нд 9:00–19:00</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

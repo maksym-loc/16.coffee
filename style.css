@@ -1,0 +1,321 @@
+/* 16.coffee — стіна, дошки, дерево. Палітра та прийоми: див. CLAUDE.md / дизайн-план */
+:root {
+  --wall:  #6C2919;  /* теракотова стіна */
+  --board: #141310;  /* чорна дошка */
+  --chalk: #EDEAE3;  /* білі літери */
+  --wood:  #C08A55;  /* дерево стійки й тацей */
+  --rust:  #9C4A33;  /* освітлена теракота: наведення */
+  --line:  #2A2622;  /* графіт: тонкі лінії */
+  --head: "Oswald", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--chalk);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+figure { margin: 0; }
+[id] { scroll-margin-top: 5rem; }
+.dot { color: var(--wood); }
+
+/* ---------- шапка ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 2rem;
+  padding: .85rem var(--pad);
+  background: var(--wall);
+  border-bottom: 1px solid rgba(237, 234, 227, .14);
+}
+.top__logo {
+  font: 600 1.35rem/1 var(--head);
+  letter-spacing: .02em; text-decoration: none;
+}
+.top__nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.top__nav a, .top__call {
+  font: 500 .95rem/1 var(--head);
+  text-transform: uppercase; letter-spacing: .12em; text-decoration: none;
+}
+/* пункти меню: крапка з «16.» з'являється зліва, лінія-підкреслення тягнеться */
+.top__nav a {
+  position: relative;
+  padding: .45rem 0 .45rem .9rem;
+  transition: color .35s ease, transform .2s ease;
+}
+.top__nav a::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px;
+  background: var(--wood);
+  transform: scale(0); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.top__nav a::after {
+  content: ""; position: absolute; left: .9rem; right: 0; bottom: 0;
+  height: 1.5px; background: var(--wood);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.top__nav a:hover, .top__nav a.is-active { color: var(--wood); }
+.top__nav a:hover::before, .top__nav a.is-active::before { transform: scale(1); }
+.top__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.top__nav a:active { transform: scale(.92); }
+
+/* «Подзвонити»: теракота заливає кнопку зліва направо */
+.top__call {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: .65rem 1rem;
+  border: 1.5px solid var(--wood); color: var(--chalk);
+  transition: border-color .35s ease, transform .2s ease, box-shadow .35s ease;
+}
+.top__call::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--rust);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.top__call:hover { border-color: var(--rust); box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .6); }
+.top__call:hover::before { transform: scaleX(1); }
+.top__call:active { transform: scale(.94); }
+
+/* поява розділу після переходу з меню */
+@keyframes arrive-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(192, 138, 85, .75), 0 26px 44px -22px rgba(0, 0, 0, .7); }
+  100% { box-shadow: 0 0 0 22px rgba(192, 138, 85, 0), 0 26px 44px -22px rgba(0, 0, 0, .7); }
+}
+@keyframes arrive-dot {
+  0% { transform: translateY(0); } 35% { transform: translateY(-.35em); }
+  60% { transform: translateY(0); } 80% { transform: translateY(-.1em); } 100% { transform: translateY(0); }
+}
+.board.arrive,
+.visit__address.arrive .visit__addr-board { animation: arrive-ring 1s ease-out; }
+.menu.arrive .menu__title .dot { display: inline-block; animation: arrive-dot .9s ease-out; }
+
+
+/* ---------- перший екран ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2rem, 6vw, 5rem) var(--pad) 0;
+  /* сонячна смуга на стіні, як на фото бару */
+  background:
+    linear-gradient(168deg, transparent 38%, rgba(240, 174, 106, .13) 44%, rgba(240, 174, 106, .05) 50%, transparent 56%),
+    var(--wall);
+}
+
+/* панель «16» — як на кавомашині: чорна, з заклепками, прямі білі цифри */
+.plate {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: .12em .32em .08em;
+  background: var(--board);
+  border-radius: 14px;
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55);
+  font-size: clamp(8rem, 21vw, 17rem);
+}
+.plate::before {
+  content: ""; position: absolute; inset: 12px;
+  border: 4px dotted rgba(237, 234, 227, .32);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.plate__num {
+  display: block;
+  font: 500 1em/.95 var(--head);
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.hero__name {
+  margin: 1.6rem 0 .4rem;
+  font: 500 clamp(1.8rem, 3.4vw, 2.6rem)/1 var(--head);
+  letter-spacing: .02em;
+}
+.hero__facts {
+  list-style: none; margin: 0; padding: 0;
+  font: 400 clamp(1.1rem, 1.6vw, 1.3rem)/1.6 var(--head);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+
+.btn {
+  display: inline-block;
+  padding: .95rem 1.6rem;
+  font: 500 1rem/1 var(--head);
+  text-transform: uppercase; letter-spacing: .14em; text-decoration: none;
+  border: 1.5px solid var(--chalk);
+}
+.btn--light { background: var(--chalk); color: var(--board); }
+.btn--light:hover { background: var(--wood); border-color: var(--wood); }
+.btn--line:hover { background: var(--rust); border-color: var(--rust); }
+
+/* фото «висить» на стіні й заходить на наступний розділ */
+.hero__photo {
+  align-self: start;
+  margin-bottom: -6rem;
+  position: relative; z-index: 2;
+  max-width: 460px; justify-self: end;
+}
+
+/* дерев'яна рамка для фото */
+.frame {
+  padding: 9px;
+  background: linear-gradient(135deg, #CF9C68, var(--wood) 45%, #A9763F);
+  box-shadow: 0 22px 36px -20px rgba(0, 0, 0, .6);
+}
+
+/* ---------- фірмовий елемент: дошка з літерами ---------- */
+.board {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, .045) 0 1px, transparent 1px 7px),
+    var(--board);
+  border: 10px solid var(--line);
+  box-shadow: 0 26px 44px -22px rgba(0, 0, 0, .7);
+  font-family: var(--head);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.board__head {
+  margin: 1.6rem 0 1rem;
+  text-align: center;
+  font: 500 clamp(1.35rem, 2.2vw, 1.7rem)/1 var(--head);
+  letter-spacing: .12em;
+}
+.board__head:first-child { margin-top: 0; }
+.board__list { margin: 0; }
+.board__list > div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .22rem 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+}
+.board__list dt { margin: 0; }
+.board__list dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board__list small {
+  display: block;
+  font: 400 .78rem/1.3 var(--body);
+  text-transform: none; letter-spacing: 0;
+  color: var(--wood);
+}
+.board__gap { margin-top: .9rem; }
+.board__line { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+.board__link, .board__links a {
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--wood);
+}
+.board__link { display: inline-block; margin-top: 1.2rem; }
+.board__link:hover, .board__links a:hover { color: var(--wood); }
+.board__links { list-style: none; margin: 0; padding: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.board__links li + li { margin-top: .8rem; }
+
+/* ---------- меню ---------- */
+.menu { padding: 8rem var(--pad) 5rem; }
+.section-title {
+  margin: 0;
+  font: 500 clamp(2.6rem, 6vw, 4.6rem)/1 var(--head);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.menu__title { margin-bottom: 3rem; }
+/* знак гривні біля кожної ціни в меню */
+.menu .board__list dd::after { content: "\00a0₴"; }
+.menu__wall {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.menu__board:nth-of-type(1) { grid-column: 1 / 7; grid-row: 1 / 3; }
+.menu__board:nth-of-type(2) { grid-column: 7 / 13; grid-row: 3 / 5; margin-top: -4rem; }
+.menu__photo--a { grid-column: 8 / 12; grid-row: 1; margin-top: 3rem; }
+.menu__photo--b { grid-column: 2 / 6;  grid-row: 3; }
+.menu__photo--c { grid-column: 3 / 7;  grid-row: 4; margin-top: -1rem; max-width: 340px; justify-self: end; }
+
+/* ---------- смуга фото ---------- */
+.strip {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: 2rem var(--pad) 7rem;
+}
+.strip__item:nth-child(even) { transform: translateY(3rem); }
+
+/* ---------- графік, адреса, контакти ---------- */
+.visit {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding: 2rem var(--pad) 6rem;
+}
+.visit__hours    { grid-column: 1 / 6; grid-row: 1; align-self: start; }
+.visit__contacts { grid-column: 2 / 7; grid-row: 2; align-self: start; }
+.visit__address  {
+  grid-column: 7 / 13; grid-row: 1 / 3;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+}
+.visit__photo { grid-column: 1 / 6; grid-row: 1; }
+.visit__addr-board { grid-column: 3 / 7; grid-row: 1; align-self: end; margin-bottom: -2rem; z-index: 1; }
+
+/* ---------- підвал ---------- */
+.foot {
+  padding: 3rem var(--pad);
+  background: var(--board);
+  font: 400 1rem/1.5 var(--head);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.foot p { margin: 0; }
+.foot__logo { font-size: 2.2rem; letter-spacing: .02em; text-transform: none; margin-bottom: .3rem !important; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1000px) {
+  .top__nav { display: none; }
+  .top__call { margin-left: auto; }
+  .menu__board:nth-of-type(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .menu__photo--a { grid-column: 8 / 13; margin-top: 2rem; }
+  .menu__photo--b { grid-column: 1 / 6; grid-row: 3; }
+  .menu__board:nth-of-type(2) { grid-column: 6 / 13; grid-row: 3 / 5; margin-top: 0; }
+  .menu__photo--c { grid-column: 1 / 6; grid-row: 4; max-width: none; margin-top: 0; }
+  .visit__hours    { grid-column: 1 / 7; }
+  .visit__contacts { grid-column: 7 / 13; grid-row: 1; }
+  .visit__address  { grid-column: 1 / 13; grid-row: 2; margin-top: 1rem; }
+  .visit__photo { grid-column: 1 / 5; }
+  .visit__addr-board { grid-column: 4 / 7; margin-bottom: 2rem; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 640px) {
+  .top { gap: 1rem; }
+  .hero { grid-template-columns: 1fr; }
+  .plate { font-size: clamp(7rem, 42vw, 11rem); }
+  .hero__photo { max-width: 78%; justify-self: end; margin-bottom: -4rem; }
+  .menu { padding-top: 6rem; }
+  .menu__wall { grid-template-columns: 1fr 1fr; }
+  .menu__board:nth-of-type(1),
+  .menu__board:nth-of-type(2) { grid-column: 1 / 3; grid-row: auto; margin-top: 0; }
+  .menu__photo--a { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .menu__photo--b { grid-column: 2; grid-row: auto; margin-top: 2rem; }
+  .menu__photo--c { display: none; }
+  .menu__board:nth-of-type(1) { order: 1; }
+  .menu__photo--a { order: 2; }
+  .menu__photo--b { order: 3; }
+  .menu__board:nth-of-type(2) { order: 4; }
+  .strip {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 4rem;
+  }
+  .strip__item { flex: 0 0 62%; scroll-snap-align: start; }
+  .strip__item:nth-child(even) { transform: translateY(1.5rem); }
+  .visit { grid-template-columns: 1fr; }
+  .visit__hours, .visit__contacts, .visit__address { grid-column: 1; grid-row: auto; }
+  .visit__address { grid-template-columns: repeat(6, 1fr); margin-top: 0; }
+  .visit__photo { grid-column: 1 / 6; }
+  .visit__addr-board { grid-column: 2 / 7; margin-top: -3rem; margin-bottom: 0; grid-row: 2; }
+}
