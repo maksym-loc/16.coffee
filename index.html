@@ -20,6 +20,7 @@
     <a href="#hours">Графік</a>
     <a href="#address">Адреса</a>
     <a href="#contacts">Контакти</a>
+    <a href="#order">Заявка</a>
   </nav>
   <a class="top__call" href="tel:+380664001104">Подзвонити</a>
 </header>
@@ -138,6 +139,44 @@
         <li><a href="https://www.instagram.com/16.coffee/" target="_blank" rel="noopener">Instagram @16.coffee</a></li>
       </ul>
     </div>
+  </section>
+
+  <!-- Заявка: надсилається на /api/lead, звідти в Telegram -->
+  <section class="order" id="order" aria-labelledby="order-title">
+    <h2 class="section-title order__title" id="order-title"><span class="dot">.</span>Заявка</h2>
+    <form class="board order__form" id="lead-form" action="/api/lead" method="post" novalidate>
+      <div class="field">
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="f-name-hint">
+        <p class="field__hint" id="f-name-hint" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Номер телефону</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" maxlength="20" required aria-describedby="f-phone-hint">
+        <p class="field__hint" id="f-phone-hint" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-service">Послуга</label>
+        <select id="f-service" name="service" required aria-describedby="f-service-hint">
+          <option value="" selected disabled>Оберіть зі списку</option>
+          <option>Бронювання столика</option>
+          <option>Замовлення напоїв заздалегідь</option>
+          <option>Питання</option>
+        </select>
+        <p class="field__hint" id="f-service-hint" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-comment">Коментар <span class="field__opt">необов'язково</span></label>
+        <textarea id="f-comment" name="comment" rows="3" maxlength="1000"></textarea>
+      </div>
+      <!-- пастка для ботів: людина цього поля не бачить -->
+      <div class="trap" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="btn btn--light order__submit" type="submit">Надіслати заявку</button>
+      <p class="order__status" id="lead-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
 </main>

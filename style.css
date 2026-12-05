@@ -94,6 +94,7 @@ figure { margin: 0; }
 }
 .board.arrive,
 .visit__address.arrive .visit__addr-board { animation: arrive-ring 1s ease-out; }
+.order.arrive .order__form { animation: arrive-ring 1s ease-out; }
 .menu.arrive .menu__title .dot { display: inline-block; animation: arrive-dot .9s ease-out; }
 
 
@@ -264,6 +265,56 @@ figure { margin: 0; }
 .visit__photo { grid-column: 1 / 6; grid-row: 1; }
 .visit__addr-board { grid-column: 3 / 7; grid-row: 1; align-self: end; margin-bottom: -2rem; z-index: 1; }
 
+/* ---------- заявка ---------- */
+.order {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+  padding: 2rem var(--pad) 6rem;
+}
+.order__title { grid-column: 1 / -1; margin-bottom: 2.5rem; }
+.order__form { grid-column: 2 / 9; text-transform: none; letter-spacing: 0; }
+.field { margin-bottom: 1.4rem; }
+.field label {
+  display: block; margin-bottom: .4rem;
+  font: 500 1rem/1.2 var(--head);
+  text-transform: uppercase; letter-spacing: .12em;
+}
+.field__opt { font: 400 .8rem/1 var(--body); text-transform: none; letter-spacing: 0; color: var(--wood); margin-left: .4rem; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: .7rem .1rem;
+  background: transparent;
+  border: 0; border-bottom: 1.5px solid rgba(192, 138, 85, .55);
+  border-radius: 0;
+  color: var(--chalk);
+  font: 400 1.1rem/1.4 var(--body);
+  transition: border-color .3s ease, background-color .3s ease;
+}
+.field textarea { resize: vertical; min-height: 5rem; }
+.field select { appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--wood) 50%), linear-gradient(135deg, var(--wood) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 55%, calc(100% - 8px) 55%;
+  background-size: 6px 6px; background-repeat: no-repeat; }
+.field select option { background: var(--board); color: var(--chalk); }
+.field input::placeholder { color: rgba(237, 234, 227, .4); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-bottom-color: var(--wood); background-color: rgba(237, 234, 227, .04);
+}
+.field [aria-invalid="true"] { border-bottom-color: #E0866B; }
+.field__hint { margin: .45rem 0 0; min-height: 1.2em; font: 400 .9rem/1.35 var(--body); color: #F0A48A; }
+.field__hint:empty { min-height: 0; margin: 0; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.order__submit { margin-top: .6rem; cursor: pointer; transition: background-color .3s ease, border-color .3s ease, transform .2s ease; }
+.order__submit:active { transform: scale(.96); }
+.order__submit[disabled] { opacity: .6; cursor: progress; }
+.order__status { margin: 1.2rem 0 0; font: 400 1.05rem/1.45 var(--body); }
+.order__status:empty { margin: 0; }
+.order__status.is-ok { color: var(--chalk); }
+.order__status.is-ok::before { content: "✓ "; color: var(--wood); }
+.order__status.is-err { color: #F0A48A; }
+.order__status a { color: var(--chalk); }
+
 /* ---------- підвал ---------- */
 .foot {
   padding: 3rem var(--pad);
@@ -288,6 +339,7 @@ figure { margin: 0; }
   .visit__address  { grid-column: 1 / 13; grid-row: 2; margin-top: 1rem; }
   .visit__photo { grid-column: 1 / 5; }
   .visit__addr-board { grid-column: 4 / 7; margin-bottom: 2rem; }
+  .order__form { grid-column: 1 / 11; }
 }
 
 /* ---------- телефон ---------- */
@@ -318,4 +370,6 @@ figure { margin: 0; }
   .visit__address { grid-template-columns: repeat(6, 1fr); margin-top: 0; }
   .visit__photo { grid-column: 1 / 6; }
   .visit__addr-board { grid-column: 2 / 7; margin-top: -3rem; margin-bottom: 0; grid-row: 2; }
+  .order { grid-template-columns: 1fr; }
+  .order__form { grid-column: 1; }
 }
